@@ -1,0 +1,15 @@
+[
+ {
+  "slug": "lore-wars-arena",
+  "description": "Mythic fighters, push-your-luck cards. Ranked, online or practice.",
+  "url": "https://lore-wars-arena-production.up.railway.app",
+  "category": "versus",
+  "platform": "both",
+  "hidden": true,
+  "probe": "Lore Wars",
+  "name": "Lore Wars: Arena Edition",
+  "designers": [
+   "Papa Slim Jim"
+  ]
+ }
+]

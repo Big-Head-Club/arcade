@@ -15,7 +15,9 @@ export function seedManifests({ org = 'Big-Head-Club', dir = '../seed' } = {}) {
   const titles = read(dir, 'titles.json');
   const measured = read(dir, 'measured.json').projects || [];
   const started = Object.fromEntries(measured.map((m) => [m.n, m.s]));
-  return carts.map((c) => {
+  // Games whose repo is outside the org, so the scan never reads their cart.json.
+  const outside = read(dir, 'outside.json').map((c) => normalizeManifest(c));
+  return outside.concat(carts.map((c) => {
     const repoName = REPO_OF[c.s] || c.s;
     return normalizeManifest({
       slug: c.s, name: c.n, url: c.u, shell: c.a,
@@ -25,5 +27,5 @@ export function seedManifests({ org = 'Big-Head-Club', dir = '../seed' } = {}) {
       designers: ['mack'],
       repo: `${org}/${repoName}`,
     });
-  });
+  }));
 }
